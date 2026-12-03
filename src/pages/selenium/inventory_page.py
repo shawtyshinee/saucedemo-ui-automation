@@ -4,9 +4,10 @@ from enum import StrEnum
 from selenium.webdriver.common.by import By
 from selenium.webdriver.support.ui import Select
 
-from src.components.selenium.product_card import ProductCard
-from src.models.product import Product
-from src.pages.selenium.base_page import BasePage, Locator
+from src.components import ProductCard
+from src.models import Product
+from src.pages import AuthenticatedPage
+from src.core.types import Locator
 
 __all__ = [
     "InventoryPage"
@@ -20,7 +21,7 @@ class SortOption(StrEnum):
     PRICE_DESC = "hilo"
 
 
-class InventoryPage(BasePage):
+class InventoryPage(AuthenticatedPage):
     PATH = "/inventory.html"
 
     _TITLE: Locator = (By.CSS_SELECTOR, '[data-test="title"]')
@@ -76,4 +77,10 @@ class InventoryPage(BasePage):
 
     def open_product(self, name: str) -> None:
         self.get_product_by_name(name).open_product()
+
+    def wait_for_product_order(self, expected_names: list[str]) -> None:
+        self._wait.until(
+            lambda _: self.get_product_names() == expected_names,
+            message="Products were not sorted as expected",
+        )
     

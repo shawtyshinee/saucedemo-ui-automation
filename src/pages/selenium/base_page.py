@@ -8,13 +8,11 @@ from selenium.webdriver.support import expected_conditions as EC
 from selenium.webdriver.support.ui import WebDriverWait
 
 from src.core.config import TestConfig
+from src.core.types import Locator
 
 __all__ = [
-    "BasePage",
-    "Locator"
+    "BasePage"
 ]
-
-Locator = tuple[str, str]
 
 
 class BasePage:
@@ -65,6 +63,22 @@ class BasePage:
     def wait_for_url(self, path: str) -> None:
         url = urljoin(str(self._config.base_url), path)
         self._wait.until(EC.url_to_be(url))
+
+    def refresh(self) -> None:
+        self._driver.refresh()
+
+    def is_image_loaded(self, locator: Locator) -> bool:
+        image = self.find_element(locator)
+
+        return bool(
+            self._driver.execute_script(
+                """
+                return arguments[0].complete
+                    && arguments[0].naturalWidth > 0;
+                """,
+                image,
+            )
+        )
 
     @property
     def current_url(self) -> str:

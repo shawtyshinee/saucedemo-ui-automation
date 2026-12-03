@@ -3,7 +3,7 @@ import typing as t
 from selenium.webdriver.remote.webelement import WebElement
 from selenium.webdriver.support.ui import WebDriverWait
 
-from pages.selenium.base_page import Locator
+from src.core.types import Locator
 
 __all__ = [
     "BaseComponent"

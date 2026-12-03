@@ -1,6 +1,9 @@
 from selenium.webdriver.common.by import By
+from pydantic import SecretStr
 
-from src.pages.selenium.base_page import BasePage, Locator
+from src.models import User
+from src.pages import BasePage
+from src.core import Locator
 
 __all__ = [
     "LoginPage"
@@ -22,15 +25,18 @@ class LoginPage(BasePage):
     def enter_username(self, username: str) -> None:
         self.fill(self._USERNAME_INPUT, username)
 
-    def enter_password(self, password: str) -> None:
-        self.fill(self._PASSWORD_INPUT, password)
+    def enter_password(self, password: SecretStr) -> None:
+        self.fill(
+            self._PASSWORD_INPUT,
+            password.get_secret_value(),
+        )
 
     def click_login(self) -> None:
         self.click(self._LOGIN_BUTTON)
 
-    def login(self, username: str, password: str) -> None:
-        self.enter_username(username)
-        self.enter_password(password)
+    def login(self, user: User) -> None:
+        self.enter_username(user.username)
+        self.enter_password(user.password)
         self.click_login()
 
     def error_message(self) -> str:

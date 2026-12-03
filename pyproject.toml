@@ -1,0 +1,30 @@
+[tool.pytest.ini_options]
+minversion = "8.0"
+
+testpaths = ["tests"]
+pythonpath = ["."]
+
+python_files = ["test_*.py"]
+python_functions = ["test_*"]
+
+addopts = """
+    -ra
+    --strict-markers
+    --strict-config
+"""
+
+xfail_strict = true
+
+markers = [
+    "smoke: Critical functionality tests",
+    "regression: Regression tests",
+    "e2e: End-to-end user scenarios",
+    "negative: Negative test scenarios",
+    "login: Authentication tests",
+    "inventory: Product catalog tests",
+    "product: Product details tests",
+    "cart: Shopping cart tests",
+    "checkout: Checkout tests",
+    "visual: Visual consistency tests",
+    "performance: Performance-related tests",
+]

@@ -4,7 +4,8 @@ from selenium.webdriver.common.by import By
 
 from src.components.selenium.base_component import BaseComponent
 from src.models.product import Product
-from src.pages.selenium.base_page import Locator
+from src.core.types import Locator
+from src.utils import parse_price
 
 __all__ = [
     "ProductCard"
@@ -29,8 +30,7 @@ class ProductCard(BaseComponent):
 
     @property
     def price(self) -> Decimal:
-        raw_price = self.get_text(self._PRICE)
-        return Decimal(raw_price.removeprefix("$").strip())
+        return parse_price(self.get_text(self._PRICE))
 
     @property
     def image_src(self) -> str:
